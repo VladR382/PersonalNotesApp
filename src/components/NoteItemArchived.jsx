@@ -5,7 +5,7 @@ import { deleteNote, unarchiveNote } from '../utils/local-data';
 
 function NoteItemArchived({ note, onDelete, onUnarchive }) {
   const handleDelete = () => {
-    if (window.confirm('Are you sure you want to delete this note?')) {
+    if (window.confirm('Yakin? Mau diapus ajah enih?')) {
       deleteNote(note.id);
       if (onDelete) {
         onDelete(note.id);

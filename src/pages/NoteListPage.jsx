@@ -40,12 +40,12 @@ function NoteListPage() {
 
   return (
     <div className="note-list-page">
-      <h2>Active Notes</h2>
+      <h2>Catatan Aktip</h2>
       
       <div className="search-container">
         <input
           type="text"
-          placeholder="Search notes..."
+          placeholder="Cari judul disini...."
           value={search}
           onChange={handleSearch}
           className="search-input"
@@ -64,7 +64,7 @@ function NoteListPage() {
           ))}
         </div>
       ) : (
-        <p className="empty-message">Tidak ada catatan</p>
+        <p className="empty-message">Belom ada catatan nih</p>
       )}
     </div>
   );

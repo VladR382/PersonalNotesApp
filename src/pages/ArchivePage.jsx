@@ -23,7 +23,7 @@ function ArchivePage() {
 
   return (
     <div className="archive-page">
-      <h2>Archived Notes</h2>
+      <h2>Arsip Catatan</h2>
       {archivedNotes.length > 0 ? (
         <div className="notes-grid">
           {archivedNotes.map(note => (

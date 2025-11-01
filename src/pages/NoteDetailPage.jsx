@@ -13,8 +13,8 @@ function NoteDetailPage() {
     if (foundNote) {
       setNote(foundNote);
     } else {
-      // If note is not found, redirect to 404
-      navigate('/not-found', { replace: true });
+      // Jika catatan tidak ditemukan, arahkan ke 404
+      navigate("/not-found", { replace: true });
     }
   }, [id, navigate]);
 
@@ -31,7 +31,7 @@ function NoteDetailPage() {
     } else {
       archiveNote(id);
     }
-    // Refresh the note data
+    // Segarkan data catatan
     const updatedNote = getNote(id);
     setNote(updatedNote);
   };
@@ -43,7 +43,7 @@ function NoteDetailPage() {
   return (
     <div className="note-detail-page">
       <div className="note-detail-header">
-        <Link to="/">← Back to Notes</Link>
+        <Link to="/">← Balik </Link>
       </div>
       <h1>{note.title}</h1>
       <p className="note-date">{showFormattedDate(note.createdAt)}</p>

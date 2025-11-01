@@ -17,31 +17,31 @@ function NoteFormPage() {
 
   return (
     <div className="note-form-page">
-      <h2>Add New Note</h2>
+      <h2>Tambah Catatan Baru</h2>
       <form onSubmit={handleSubmit} className="note-form">
         <div className="form-group">
-          <label htmlFor="title">Title:</label>
+          <label htmlFor="title">Judul:</label>
           <input
             type="text"
             id="title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Enter note title"
+            placeholder="Judul Catatan Kamu"
             required
           />
         </div>
         <div className="form-group">
-          <label htmlFor="body">Body:</label>
+          <label htmlFor="body">Isi:</label>
           <textarea
             id="body"
             value={body}
             onChange={(e) => setBody(e.target.value)}
-            placeholder="Enter note content"
+            placeholder="Tulis Isinya disini......"
             rows="10"
             required
           />
         </div>
-        <button type="submit" className="submit-btn">Save Note</button>
+        <button type="submit" className="submit-btn">Simpan Note</button>
       </form>
     </div>
   );
