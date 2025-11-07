@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getNote, deleteNote, archiveNote, unarchiveNote } from '../utils/local-data';
 import { showFormattedDate } from '../utils';
+import Swal from 'sweetalert2';
 
 function NoteDetailPage() {
   const { id } = useParams();
@@ -19,17 +20,44 @@ function NoteDetailPage() {
   }, [id, navigate]);
 
   const handleDelete = () => {
-    if (window.confirm('Are you sure you want to delete this note?')) {
-      deleteNote(id);
-      navigate('/');
-    }
+    Swal.fire({
+      title: 'Yakin?',
+      text: "Mau diapus ajah enih?",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Ya, hapus!',
+      cancelButtonText: 'Batal'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        deleteNote(id);
+        Swal.fire(
+          'Terhapus!',
+          'Catatan telah dihapus.',
+          'success'
+        ).then(() => {
+          navigate('/');
+        });
+      }
+    });
   };
 
   const handleArchive = () => {
     if (note.archived) {
       unarchiveNote(id);
+      Swal.fire(
+        'Dikembalikan!',
+        'Catatan telah dikembalikan dari arsip.',
+        'success'
+      );
     } else {
       archiveNote(id);
+      Swal.fire(
+        'Diarsipkan!',
+        'Catatan telah diarsipkan.',
+        'success'
+      );
     }
     // Segarkan data catatan
     const updatedNote = getNote(id);

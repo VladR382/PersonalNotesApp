@@ -2,15 +2,32 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { showFormattedDate } from '../utils';
 import { deleteNote, unarchiveNote } from '../utils/local-data';
+import Swal from 'sweetalert2';
 
 function NoteItemArchived({ note, onDelete, onUnarchive }) {
   const handleDelete = () => {
-    if (window.confirm('Yakin? Mau diapus ajah enih?')) {
-      deleteNote(note.id);
-      if (onDelete) {
-        onDelete(note.id);
+    Swal.fire({
+      title: 'Yakin?',
+      text: "Mau dihapus secara permanen?",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Ya, hapus!',
+      cancelButtonText: 'Batal'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        deleteNote(note.id);
+        if (onDelete) {
+          onDelete(note.id);
+        }
+        Swal.fire(
+          'Terhapus!',
+          'Catatan telah dihapus secara permanen.',
+          'success'
+        );
       }
-    }
+    });
   };
 
   const handleUnarchive = () => {
@@ -18,6 +35,11 @@ function NoteItemArchived({ note, onDelete, onUnarchive }) {
     if (onUnarchive) {
       onUnarchive(note.id);
     }
+    Swal.fire(
+      'Dikembalikan!',
+      'Catatan telah dikembalikan dari arsip.',
+      'success'
+    );
   };
 
   return (

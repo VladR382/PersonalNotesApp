@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import HomePage from './pages/HomePage';
 import NoteListPage from './pages/NoteListPage';
 import NoteDetailPage from './pages/NoteDetailPage';
 import NoteFormPage from './pages/NoteFormPage';
@@ -14,7 +15,7 @@ function App() {
         <Navigation />
         <main>
           <Routes>
-            <Route path="/" element={<NoteListPage />} />
+            <Route path="/" element={<HomePage />} />
             <Route path="/notes" element={<NoteListPage />} />
             <Route path="/notes/:id" element={<NoteDetailPage />} />
             <Route path="/notes/new" element={<NoteFormPage />} />
