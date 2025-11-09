@@ -13,6 +13,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import Navigation from './components/Navigation';
 import ProtectedRoute from './components/ProtectedRoute';
+import './styles/custom.css';
 
 function App() {
   return (

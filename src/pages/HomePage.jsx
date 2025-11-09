@@ -20,7 +20,6 @@ function HomePage() {
     const archivedNotesResult = await getArchivedNotes();
     
     if (!activeNotesResult.error) {
-      // Urutkan catatan berdasarkan createdAt (terbaru terlebih dahulu) dan ambil 3 teratas
       const sortedActiveNotes = activeNotesResult.data
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
         .slice(0, 3);
@@ -73,7 +72,10 @@ function HomePage() {
       </div>
 
       <div className="dashboard-actions">
-        <Link to="/notes/new" className="dashboard-cta">
+        <Link 
+          to="/notes/new" 
+          className="dashboard-cta"
+        >
           {t('Tambah Catatan Baru')}
         </Link>
       </div>

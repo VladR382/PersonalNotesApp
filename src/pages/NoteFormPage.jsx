@@ -49,7 +49,11 @@ function NoteFormPage() {
             required
           />
         </div>
-        <button type="submit" className="submit-btn" disabled={loading}>
+        <button 
+          type="submit" 
+          className="submit-btn" 
+          disabled={loading}
+        >
           {loading ? t('Memproses...') : t('Simpan Note')}
         </button>
       </form>

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 
 import './styles/style.css';
+import '@fortawesome/fontawesome-free/css/all.min.css';
 
 const root = createRoot(document.getElementById('root'));
 root.render(

@@ -8,7 +8,7 @@ import useTranslation from '../hooks/useTranslation';
 function NoteItem({ note, onDelete, onArchive }) {
   const { t } = useTranslation();
 
-  const handleDelete = async () => {
+  const handleDelete = async (e) => {
     Swal.fire({
       title: t('Yakin?'),
       text: t('Mau diapus ajah enih?'),
@@ -35,7 +35,7 @@ function NoteItem({ note, onDelete, onArchive }) {
     });
   };
 
-  const handleArchive = async () => {
+  const handleArchive = async (e) => {
     const archiveResult = await archiveNote(note.id);
     if (!archiveResult.error) {
       if (onArchive) {
@@ -51,9 +51,9 @@ function NoteItem({ note, onDelete, onArchive }) {
 
   return (
     <div className="note-item">
-      <h3><Link to={`/notes/${note.id}`}>{note.title}</Link></h3>
-      <p className="note-date">{showFormattedDate(note.createdAt)}</p>
-      <p className="note-body">{note.body.substring(0, 100)}{note.body.length > 100 ? '...' : ''}</p>
+      <h3 className="note-item__title"><Link to={`/notes/${note.id}`}>{note.title}</Link></h3>
+      <p className="note-item__createdAt">{showFormattedDate(note.createdAt)}</p>
+      <p className="note-item__body">{note.body.substring(0, 100)}{note.body.length > 100 ? '...' : ''}</p>
       <div className="note-actions">
         <button onClick={handleDelete} className="delete-btn">{t('Delete')}</button>
         <button onClick={handleArchive} className="archive-btn">{t('Archive')}</button>

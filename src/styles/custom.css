@@ -1,0 +1,124 @@
+/* App container */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header styles */
+header {
+  background-color: var(--color-surface);
+  padding: 20px;
+  border-bottom: 1px solid var(--color-text-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px var(--color-shadow-general);
+}
+
+header h1 {
+  font-size: 24px;
+  color: var(--color-text);
+}
+
+/* Navigation styles */
+.navigation ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navigation a {
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navigation a:hover {
+  color: var(--color-primary);
+}
+
+/* Main content styles */
+main {
+  padding: 20px;
+}
+
+/* Card styles */
+.stat-card, .note-item, .note-form, .note-detail {
+  background-color: var(--color-card-item);
+  color: var(--color-text);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px var(--color-shadow-general);
+  margin-bottom: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover, .note-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px var(--color-shadow-general-hover);
+}
+
+/* Button styles */
+.button, button {
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.button:hover, button:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+.delete-btn {
+  background-color: var(--color-delete);
+}
+
+.delete-btn:hover {
+  background-color: var(--color-delete-dark);
+}
+
+.archive-btn, .unarchive-btn {
+  background-color: var(--color-archive);
+}
+
+.archive-btn:hover, .unarchive-btn:hover {
+  background-color: var(--color-archive-dark);
+}
+
+/* Form styles */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.form-group input, .form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 5px;
+  font-size: 16px;
+  background-color: var(--color-input-bg);
+  color: var(--color-input-text);
+}
+
+/* Loading and empty messages */
+.loading, .empty-message {
+  text-align: center;
+  font-size: 18px;
+  color: var(--color-typography-extra-light);
+  padding: 20px;
+}
